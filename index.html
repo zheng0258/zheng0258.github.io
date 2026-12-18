@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guang-Zheng Lee — Full-Stack / AI-Native Engineer</title>
+<meta name="description" content="Full-stack engineer shipping AI-native products. Hospital AMR field deployment, zero-cost local-LLM pipelines, and a personal framework for budgeting AI subscription usage.">
+<style>
+  :root {
+    --ink: #1a202c;
+    --ink-soft: #4a5568;
+    --ink-faint: #718096;
+    --ink-faintest: #a0aec0;
+    --line: #e2e8f0;
+    --accent: #3182ce;
+    --accent-soft: #ebf4ff;
+    --bg: #ffffff;
+    --bg-alt: #f7fafc;
+    --radius: 10px;
+    --max: 760px;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    background: var(--bg);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+  main { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+
+  /* Hero */
+  .hero {
+    padding: 72px 0 40px;
+    border-bottom: 1px solid var(--line);
+  }
+  .hero h1 {
+    font-size: 2.1rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  .hero .role {
+    margin-top: 6px;
+    font-size: 1.05rem;
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .hero p.pitch {
+    margin-top: 16px;
+    max-width: 62ch;
+    color: var(--ink-soft);
+    font-size: 1.02rem;
+  }
+  .contact {
+    margin-top: 20px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    font-size: 0.92rem;
+  }
+  .contact a {
+    color: var(--ink-soft);
+    text-decoration: none;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 1px;
+  }
+  .contact a:hover { color: var(--accent); border-color: var(--accent); }
+
+  /* Sections */
+  section { padding: 40px 0; border-bottom: 1px solid var(--line); }
+  section:last-of-type { border-bottom: none; }
+  h2 {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 20px;
+  }
+
+  /* Experience / project entries */
+  .entry { margin-bottom: 28px; }
+  .entry:last-child { margin-bottom: 0; }
+  .entry-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+  }
+  .entry-title { font-weight: 700; font-size: 1.02rem; }
+  .entry-org { color: var(--ink-faint); font-weight: 400; }
+  .entry-date { color: var(--ink-faintest); font-size: 0.85rem; white-space: nowrap; }
+  .entry-sub {
+    margin-top: 10px;
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--ink-soft);
+  }
+  .entry-desc { color: var(--ink-faint); font-size: 0.92rem; margin: 2px 0 8px; }
+  ul.bullets { padding-left: 18px; margin: 6px 0 0; }
+  ul.bullets li { color: var(--ink-soft); font-size: 0.92rem; margin-bottom: 5px; }
+  ul.bullets li::marker { color: var(--ink-faintest); }
+  .tag-row { margin-top: 6px; font-size: 0.82rem; color: var(--ink-faintest); }
+  .links { margin-top: 6px; font-size: 0.86rem; }
+  .links a { color: var(--accent); text-decoration: none; }
+  .links a:hover { text-decoration: underline; }
+
+  /* Skills */
+  .skills-grid { display: grid; gap: 10px; }
+  .skill-row { font-size: 0.92rem; display: flex; gap: 8px; flex-wrap: wrap; }
+  .skill-label { font-weight: 600; color: var(--ink); min-width: 120px; }
+  .skill-val { color: var(--ink-faint); }
+
+  /* Education */
+  .edu-row {
+    display: flex; justify-content: space-between; align-items: baseline;
+    flex-wrap: wrap; gap: 2px 16px; margin-bottom: 10px; font-size: 0.92rem;
+  }
+  .edu-row .deg { font-weight: 600; }
+  .edu-row .school { color: var(--ink-faint); font-size: 0.88rem; }
+  .edu-date { color: var(--ink-faintest); font-size: 0.85rem; white-space: nowrap; }
+
+  /* Case study */
+  .case-lede { color: var(--ink-soft); font-size: 0.95rem; margin-bottom: 18px; }
+  .case-lede strong { color: var(--ink); }
+  .tier {
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 14px 16px;
+    margin-bottom: 10px;
+    background: var(--bg-alt);
+  }
+  .tier .tier-name { font-weight: 700; font-size: 0.9rem; }
+  .tier .tier-name .n { color: var(--accent); }
+  .tier p { color: var(--ink-soft); font-size: 0.88rem; margin-top: 4px; }
+
+  table.alloc {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 18px;
+    font-size: 0.86rem;
+  }
+  table.alloc caption {
+    text-align: left;
+    color: var(--ink-faintest);
+    font-size: 0.78rem;
+    margin-bottom: 8px;
+  }
+  table.alloc th, table.alloc td {
+    text-align: left;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--line);
+  }
+  table.alloc th {
+    color: var(--ink-faint);
+    font-weight: 600;
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+  }
+  table.alloc td.bar-cell { width: 42%; }
+  .bar-track {
+    background: var(--line);
+    border-radius: 999px;
+    height: 8px;
+    overflow: hidden;
+  }
+  .bar-fill {
+    background: var(--accent);
+    height: 100%;
+    border-radius: 999px;
+  }
+  .case-note {
+    margin-top: 16px;
+    font-size: 0.84rem;
+    color: var(--ink-faintest);
+    border-left: 2px solid var(--line);
+    padding-left: 12px;
+  }
+
+  footer {
+    padding: 32px 0 64px;
+    font-size: 0.85rem;
+    color: var(--ink-faintest);
+  }
+  footer a { color: var(--ink-faint); }
+
+  @media (max-width: 600px) {
+    .hero { padding: 48px 0 32px; }
+    .hero h1 { font-size: 1.7rem; }
+    table.alloc td.bar-cell { width: 30%; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <header class="hero">
+    <h1>Guang-Zheng Lee</h1>
+    <div class="role">Full-Stack Engineer building toward AI Engineering</div>
+    <p class="pitch">
+      Full-stack engineer (frontend, serverless, real-time) currently leading field deployment of a
+      hospital AMR (autonomous mobile robot) system, and running a production multi-agent pipeline
+      on local LLMs at near-zero API cost. AI-driven development with Claude Code and Cursor,
+      validating AI output with state machines, flow diagrams, and on-robot tests rather than taking it on faith.
+    </p>
+    <div class="contact">
+      <a href="mailto:zhenglee0258@gmail.com">zhenglee0258@gmail.com</a>
+      <a href="tel:+886928018677">+886-928-018-677</a>
+      <a href="https://github.com/zheng0258" target="_blank" rel="noopener">GitHub: zheng0258</a>
+      <a href="https://www.linkedin.com/in/zhenglee0258/" target="_blank" rel="noopener">LinkedIn: zhenglee0258</a>
+    </div>
+  </header>
+
+  <section id="experience">
+    <h2>Experience</h2>
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">Frontend Engineer <span class="entry-org">— Ahoku Electronic Company, Taipei</span></div>
+        <div class="entry-date">Jan 2024 – Present</div>
+      </div>
+      <div class="entry-desc">Sole web engineer on a small cross-functional team. Owned full-stack delivery end-to-end — frontend, serverless backend, and schema design — as each feature required.</div>
+
+      <div class="entry-sub">Hospital AMR Field Deployment <span style="color:var(--ink-faintest); font-weight:400;">(in progress, since Mar 2026)</span></div>
+      <div class="entry-desc">Independently built the AMR remote-operation UI (Vue / TypeScript) and a Go middleware service doing bidirectional protocol translation between the central control system (gRPC) and the AMR (WebSocket).</div>
+      <ul class="bullets">
+        <li>Designed the field-acceptance workflow straight from the AMR protocol docs (TCP commands over WebSocket): mapping, scan-noise cleanup, waypoint setup, straight-line entry/exit for lifts and elevators — tested each step on the robot before chaining commands into a full flow.</li>
+        <li>Found and resolved gaps between the protocol docs and actual AMR behavior (movement constraints, navigation pauses, status reporting), adjusting workflow design and control logic accordingly.</li>
+        <li>Implemented door/elevator command flows from the control vendor's MQTT docs; since that API exposes no door status, designed separate closing logic for automatic doors.</li>
+        <li>Interviewed department heads on-site about payload, dimensions, and staffing pain points, surfacing a cross-department need for lifting; tested Wi-Fi along routes to flag weak-signal segments for hospital IT.</li>
+      </ul>
+
+      <div class="entry-sub">Healthcare SaaS Platform — Frontend (Vue 3)</div>
+      <ul class="bullets">
+        <li>Health-data dashboard with interactive charts and threshold alerts across 8+ metrics (blood pressure, SpO2, glucose).</li>
+        <li>Resident management with real-time room presence; fall-detection SOS alerts and WebRTC video calling.</li>
+        <li>GitHub Actions CI/CD with automated dev/prod deployment (lint, type-check, tests, build); Vitest and Playwright E2E.</li>
+      </ul>
+
+      <div class="entry-sub">Serverless Backend — Firebase Cloud Functions</div>
+      <ul class="bullets">
+        <li>LLM vision OCR: chose Gemini for stack fit, then Flash-Lite after comparing latency/accuracy/token-cost across versions; parses device photos into health readings with a validation layer replacing self-reported confidence, plus model fallback.</li>
+        <li>Subscription lifecycle: grace-period state machine to avoid abrupt cutoff, with a unified subscription data schema.</li>
+        <li>Event-driven notifications: Firestore triggers keep room/resident status (SOS, out-of-range) current.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="projects">
+    <h2>Side Projects</h2>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">AI Daily Brief Agent</div>
+        <div class="entry-date">Python · Local LLM · ChromaDB</div>
+      </div>
+      <div class="entry-desc">A multi-agent pipeline that collects tech trends from 5 sources daily, scores and dedups them with a local LLM, and delivers a digest to Telegram and Obsidian — running at near-zero API cost.</div>
+      <ul class="bullets">
+        <li><strong>16 idempotent steps</strong> — each produces a JSON artifact; any step is independently re-runnable, and one failure never blocks the rest.</li>
+        <li><strong>Semantic dedup</strong> — URL matching plus ChromaDB cosine similarity on embeddings, so repeat stories don't burn LLM tokens downstream.</li>
+        <li><strong>LLM-as-Judge</strong> — an independent model scores every day's output on relevance / completeness / faithfulness; low scores trigger an alert, low completeness triggers a bounded regenerate-and-rescore loop.</li>
+        <li><strong>Resilience</strong> — three-layer JSON fallback for unstable local-model output; only failures that recur across days escalate to a notification, so single flakes stay silent.</li>
+      </ul>
+      <div class="links"><a href="https://github.com/zheng0258/daily-brief" target="_blank" rel="noopener">github.com/zheng0258/daily-brief →</a></div>
+    </div>
+
+    <div class="entry">
+      <div class="entry-head">
+        <div class="entry-title">StockGraphFlow</div>
+        <div class="entry-date">Next.js · FastAPI · PostgreSQL</div>
+      </div>
+      <div class="entry-desc">A self-hosted forecasting and monitoring system for Taiwan stocks, built with Claude Code and Cursor.</div>
+      <ul class="bullets">
+        <li>Pulls daily prices from FinMind / TWSE OpenAPI; builds a De Bruijn graph + Markov chain + PageRank model to generate a next-day probability distribution.</li>
+        <li>Weekly Optuna hyperparameter backtests; results surfaced through a web dashboard and a Telegram bot.</li>
+        <li>Celery + Redis task queue, Dockerized services, async SQLAlchemy over PostgreSQL.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="usage-planning">
+    <h2>Case Study — Planning AI Subscription Usage</h2>
+    <p class="case-lede">
+      Running several AI subscriptions at once (Claude, Cursor, local models) means several independent
+      quotas resetting on different weekly/monthly cadences. Burn one too fast on day two of the week and
+      everything after that is throttled. I apply the same budgeting discipline I built into the
+      <a href="https://github.com/zheng0258/daily-brief" target="_blank" rel="noopener" style="color:var(--accent);">AI Daily Brief Agent</a>'s
+      token-usage tracking (<code>usage_meter.py</code>, a per-run ledger of calls/tokens by step and model) to my own
+      <strong>weekly and monthly</strong> usage across projects — treat quota like a burn rate, not a bottomless pool.
+    </p>
+
+    <div class="tier">
+      <div class="tier-name"><span class="n">Tier 1 — always cloud.</span> Judgment calls: real code review, architecture decisions, final-pass writing.</div>
+      <p>These get first claim on paid quota every week — the cost is justified because a wrong call here is expensive to unwind.</p>
+    </div>
+    <div class="tier">
+      <div class="tier-name"><span class="n">Tier 2 — local first, cloud on failure.</span> Summarization, boilerplate, large batch processing.</div>
+      <p>Same pattern as the Daily Brief pipeline: a local model runs first; only escalate to paid quota if the local pass fails a quality check (its own LLM-as-Judge step, in that project's case).</p>
+    </div>
+    <div class="tier">
+      <div class="tier-name"><span class="n">Tier 3 — never cloud.</span> Routine formatting, repeated lookups, anything idempotent and cheap to re-run.</div>
+      <p>If a task is deterministic enough to script, it shouldn't be spending subscription quota at all.</p>
+    </div>
+
+    <table class="alloc">
+      <caption>Illustrative weekly quota split across active workstreams — reallocated as priorities shift</caption>
+      <thead>
+        <tr><th>Workstream</th><th>Share of weekly quota</th><th></th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Day job (AMR deployment, SaaS features)</td><td class="bar-cell"><div class="bar-track"><div class="bar-fill" style="width:50%"></div></div></td><td>50%</td></tr>
+        <tr><td>Side projects (Daily Brief, StockGraphFlow)</td><td class="bar-cell"><div class="bar-track"><div class="bar-fill" style="width:30%"></div></div></td><td>30%</td></tr>
+        <tr><td>Job search (prep, this site, applications)</td><td class="bar-cell"><div class="bar-track"><div class="bar-fill" style="width:20%"></div></div></td><td>20%</td></tr>
+      </tbody>
+    </table>
+    <p class="case-note">
+      Checkpoints at roughly 25/50/75% of the week elapsed against quota consumed: running ahead of pace on
+      Tier 2 work means pulling it back to local-only until the week resets. The monthly view is the same
+      roll-up one level up — it's where I decide whether a subscription tier change (e.g. upgrading or
+      downgrading a plan) actually pays for itself, instead of guessing.
+    </p>
+  </section>
+
+  <section id="skills">
+    <h2>Skills</h2>
+    <div class="skills-grid">
+      <div class="skill-row"><span class="skill-label">Frontend</span><span class="skill-val">TypeScript / JavaScript, Vue 3, React, WebRTC</span></div>
+      <div class="skill-row"><span class="skill-label">Backend</span><span class="skill-val">Go, gRPC, WebSocket, MQTT, Firebase (Firestore, Cloud Functions), NoSQL data modeling, event-driven architecture</span></div>
+      <div class="skill-row"><span class="skill-label">Testing / CI</span><span class="skill-val">Vitest, Playwright E2E, Jest, GitHub Actions</span></div>
+      <div class="skill-row"><span class="skill-label">LLM / AI</span><span class="skill-val">Claude Code, Cursor, local LLM serving, prompt engineering (chain-of-thought, tool use, output parsing), LLM-as-Judge, MCP, ChromaDB, vector databases, embeddings</span></div>
+      <div class="skill-row"><span class="skill-label">Python</span><span class="skill-val">data processing, workflow / pipeline design, pytest</span></div>
+    </div>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <div class="edu-row">
+      <div><span class="deg">M.S. Computer Science</span> <span class="school">— Washington State University, Pullman, WA, USA</span></div>
+      <div class="edu-date">Jan 2021 – May 2023</div>
+    </div>
+    <div class="edu-row">
+      <div><span class="deg">B.S. Computer Science and Information Engineering</span> <span class="school">— National Dong Hwa University, Hualien, Taiwan</span></div>
+      <div class="edu-date">Aug 2011 – Jun 2015</div>
+    </div>
+  </section>
+
+  <footer>
+    <div>© 2026 Guang-Zheng Lee · <a href="mailto:zhenglee0258@gmail.com">zhenglee0258@gmail.com</a> · <a href="https://github.com/zheng0258" target="_blank" rel="noopener">GitHub</a> · <a href="https://www.linkedin.com/in/zhenglee0258/" target="_blank" rel="noopener">LinkedIn</a></div>
+  </footer>
+
+</main>
+</body>
+</html>
